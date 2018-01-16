@@ -8,11 +8,11 @@ Construct thread graphs from which to simulate from
 
 Construct test graphs to use for mapping
 
-     scripts/construct-hs37d5-ec2.py leader my-job-store my-out-store --chroms 21 --control HG00096
+     scripts/construct-hs37d5-ec2.py leader my-job-store my-out-store --chroms 21 --control HG00096 --gbwt
 
 Simulate ~50X coverage reads from the thread graphs
 
-     scripts/sim-ec2.py leader my-job-store my-out-store HG00096_21 65000000
+     scripts/sim-ec2.py leader my-job-store my-out-store s3://my-out-store/baseline_HG00096_haplo 65000000
 
 Terminate the leader
 
