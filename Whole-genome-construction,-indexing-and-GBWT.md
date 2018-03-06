@@ -1,3 +1,4 @@
+The commands below will rely on the following being set to specify output locations, AWS user info, etc.
 ```
 # Set your aws region
 export TOIL_AWS_ZONE="us-west-2a"
@@ -9,9 +10,24 @@ export TOIL_OUTSTORE="aws:us-west-2:outstore"
 export KEYPAIR_NAME=my_keypair_name
 # This will be the name of the cluster leader node used, it can be any name
 export LEADER=leader
+```
 
-# construct a leader node (will assume in toil-vg/ as cloned from git clone https://github.com/vgteam/toil-vg.git)
+Create a leader node (will assume in toil-vg/ as cloned from git clone https://github.com/vgteam/toil-vg.git)
+```
 scripts/create-ec2-leader.sh $LEADER $KEYPAIR_NAME
-````
-# construct a set of whole genome graphs (snp1kg = 1kg vcf, primary = flat graph), and all their indexes
-./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg --gbwt --primary --node i3.8xlarge:0.85 
+```
+
+Make a set of graphs (snp1kg, primary, thresholded) for the whole genome, including xg and gcsa indexes (note that soon Toil will support i3.8xlarge which is cheaper)
+```
+./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i2.8xlarge:2.15  --minaf 0.034
+```
+
+As above, but use phasing information to make a GBWT index, and use it in the GCSA pruning stage.  (note best to use different TOIL_OUTSTORE if running in addition to above to avoid clobbering previous output)
+```
+./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i2.8xlarge:2.15  --minaf 0.034 --gbwt
+```
+
+The XG format changes frequently.  This is an example on how to regenerate the xg index for the primary graph (modify the grep and output to do the other graphs)
+```
+scripts/ec2-run.sh ${LEADER} "index aws:us-west-2:glennhickey-jobstore1 $TOIL_OUTSTORE --graphs $(for i in $(aws s3 ls s3://BUCKET_OF_GRAPHS | awk '{print $4}' | grep primary); do echo s3://BUCKET_OF_GRAPHS/${i}; done) --xg_index --index_name primary"
+```
