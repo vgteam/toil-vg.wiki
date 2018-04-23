@@ -10,6 +10,8 @@ export TOIL_OUTSTORE="aws:us-west-2:outstore"
 export KEYPAIR_NAME=my_keypair_name
 # This will be the name of the cluster leader node used, it can be any name
 export LEADER=leader
+# This is a Toil version that seems to work with toil-vg
+export TOIL_APPLIANCE_SELF=quay.io/ucsc_cgl/toil:3.16.0a1.dev2281-c7d77b028064a739e897f7b1eb158c902b530475
 ```
 
 Create a leader node (will assume in toil-vg/ as cloned from git clone https://github.com/vgteam/toil-vg.git)
@@ -17,14 +19,14 @@ Create a leader node (will assume in toil-vg/ as cloned from git clone https://g
 scripts/create-ec2-leader.sh $LEADER $KEYPAIR_NAME
 ```
 
-Make a set of graphs (snp1kg, primary, thresholded) for the whole genome, including xg and gcsa indexes (note that soon Toil will support i3.8xlarge which is cheaper)
+Make a set of graphs (snp1kg, primary, thresholded) for the whole genome, including xg and gcsa indexes
 ```
-./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i2.8xlarge:2.15  --minaf 0.034
+./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i3.8xlarge:0.85  --minaf 0.034
 ```
 
 As above, but use phasing information to make a GBWT index, and use it in the GCSA pruning stage.  (note best to use different TOIL_OUTSTORE if running in addition to above to avoid clobbering previous output)
 ```
-./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i2.8xlarge:2.15  --minaf 0.034 --gbwt
+./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i3.8xlarge:0.85  --minaf 0.034 --gbwt
 ```
 
 The XG format changes frequently.  This is an example on how to regenerate the xg index for the primary graph (modify the grep and output to do the other graphs)
