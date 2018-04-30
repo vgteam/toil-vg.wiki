@@ -21,12 +21,12 @@ scripts/create-ec2-leader.sh $LEADER $KEYPAIR_NAME
 
 Make a set of graphs (snp1kg, primary, thresholded) for the whole genome, including xg and gcsa indexes
 ```
-./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i3.8xlarge:1.00  --minaf 0.034
+./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i3.8xlarge  --minaf 0.034
 ```
 
 As above, but use phasing information to make a GBWT index, and use it in the GCSA pruning stage.  (note best to use different TOIL_OUTSTORE if running in addition to above to avoid clobbering previous output)
 ```
-./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i3.8xlarge:1.00  --minaf 0.034 --gbwt
+./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i3.8xlarge  --minaf 0.034 --gbwt
 ```
 
 The XG format changes frequently.  This is an example on how to regenerate the xg index for the primary graph (modify the grep and output to do the other graphs)
