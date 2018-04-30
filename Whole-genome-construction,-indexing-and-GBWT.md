@@ -14,7 +14,7 @@ export LEADER=leader
 export TOIL_APPLIANCE_SELF=quay.io/ucsc_cgl/toil:3.16.0a1.dev2281-c7d77b028064a739e897f7b1eb158c902b530475
 ```
 
-Create a leader node (will assume in toil-vg/ as cloned from git clone https://github.com/vgteam/toil-vg.git)
+Create a leader node (with current toil-vg master)
 ```
 scripts/create-ec2-leader.sh $LEADER $KEYPAIR_NAME
 ```
