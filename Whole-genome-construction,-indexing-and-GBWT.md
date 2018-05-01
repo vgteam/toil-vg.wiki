@@ -26,7 +26,7 @@ Make a set of graphs (snp1kg, primary) for the whole genome, including xg and gc
 
 Create a snp1kg graph and indexes including the GBWT.  Also, use the GBWT for GCSA pruning. (note best to use different TOIL_OUTSTORE if running in addition to above to avoid clobbering previous output)
 ```
-./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg --gbwt --node i3.8xlarge:0.95,i3.8xlarge --max_node 5,2
+./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg --gbwt --node i3.8xlarge:0.95,i3.8xlarge --max_node 6,4
 ```
 
 The XG format changes frequently.  This is an example on how to regenerate the xg index for the primary graph (modify the grep and output to do the other graphs)
