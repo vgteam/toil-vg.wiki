@@ -21,15 +21,15 @@ scripts/create-ec2-leader.sh $LEADER $KEYPAIR_NAME
 
 Make a set of graphs (snp1kg, primary) for the whole genome, including xg and gcsa indexes.  See `--min_af` and `--filter_ceph` options for additionally creating an allele-frequency thresholded and/or CEPH pedigree filtered graph. 
 ```
-./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg  --primary --node i3.8xlarge:0.95,i3.8xlarge --max_node 5,2
+./scripts/construct-hs37d5-ec2.py $TOIL_JOBSTORE $TOIL_OUTSTORE --leader $LEADER --gcsa --xg  --primary --node i3.8xlarge:0.95,i3.8xlarge --max_node 5,2
 ```
 
 Create a snp1kg graph and indexes including the GBWT.  Also, use the GBWT for GCSA pruning. (note best to use different TOIL_OUTSTORE if running in addition to above to avoid clobbering previous output)
 ```
-./scripts/construct-hs37d5-ec2.py $LEADER $TOIL_JOBSTORE $TOIL_OUTSTORE --gcsa --xg --gbwt --node i3.8xlarge:0.95,i3.8xlarge --max_node 6,4
+./scripts/construct-hs37d5-ec2.py $TOIL_JOBSTORE $TOIL_OUTSTORE --leader $LEADER --gcsa --xg --gbwt --node i3.8xlarge:0.95,i3.8xlarge --max_node 6,4
 ```
 
 The XG format changes frequently.  This is an example on how to regenerate the xg index for the primary graph (modify the grep and output to do the other graphs)
 ```
-scripts/ec2-run.sh ${LEADER} "index aws:us-west-2:glennhickey-jobstore1 $TOIL_OUTSTORE --graphs $(for i in $(aws s3 ls s3://BUCKET_OF_GRAPHS | awk '{print $4}' | grep primary); do echo s3://BUCKET_OF_GRAPHS/${i}; done) --xg_index --index_name primary"
+scripts/ec2-run.sh -l ${LEADER} "index aws:us-west-2:glennhickey-jobstore1 $TOIL_OUTSTORE --graphs $(for i in $(aws s3 ls s3://BUCKET_OF_GRAPHS | awk '{print $4}' | grep primary); do echo s3://BUCKET_OF_GRAPHS/${i}; done) --xg_index --index_name primary"
 ```
