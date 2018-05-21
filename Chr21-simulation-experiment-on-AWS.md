@@ -7,7 +7,7 @@ This sequence of commands will construct graphs, simulate reads, and generate va
      scripts/construct-hs37d5-baseline-ec2.py my-job-store my-out-store --leader leader --chroms 21 --control HG00096
 
      #Construct test graphs to use for mapping
-     scripts/construct-hs37d5-ec2.py my-job-store my-out-store --leader leader --chroms 21 --control HG00096 --gbwt
+     scripts/construct-hs37d5-ec2.py my-job-store my-out-store --leader leader --chroms 21 --control HG00096 --gcsa --xg
 
      #Simulate ~50X coverage reads from the thread graphs
      scripts/sim-ec2.py my-job-store my-out-store s3://my-out-store/baseline_HG00096_haplo 65000000 --leader leader
