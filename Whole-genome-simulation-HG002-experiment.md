@@ -19,7 +19,7 @@ Create a leader node (with current toil-vg master)
 scripts/create-ec2-leader.sh $LEADER $KEYPAIR_NAME
 ```
 
-Make a pair of HG002 haplotype threads (for chromosomes 1-22) to simulate from, and a sample graph containing just those two haplotypes to use later as a positive control
+Make a pair of HG002 haplotype threads (for chromosomes 1-22) to simulate from
 ```
 scripts/construct-hs37d5-ec2.py $TOIL_JOBSTORE $TOIL_OUTSTORE --leader $LEADER --sample HG002 --haplo_graph --xg --chroms $(for i in $(seq 1 22); do echo $i; done) --out_name giab
 ```
