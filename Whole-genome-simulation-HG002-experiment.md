@@ -1,3 +1,5 @@
+### Setup
+
 The commands below will rely on the following being set to specify output locations, AWS user info, etc.
 ```
 # Set your aws region
@@ -5,7 +7,7 @@ export TOIL_AWS_ZONE="us-west-2a"
 # This will be used below for the Toil Jobstore.  "jobstore" can be replaced with any name
 export TOIL_JOBSTORE="aws:us-west-2:jobstore"
 # All the output will be put in this S3 bucket.  "outstore" can be replaced with any name
-export TOIL_OUTSTORE="aws:us-west-2:outstore"
+export TOIL_OUTSTORE="outstore"
 # This must be a valid AWS keypair, with keys appropriately set up on your computer
 export KEYPAIR_NAME=my_keypair_name
 # This will be the name of the cluster leader node used, it can be any name
@@ -18,6 +20,7 @@ Create a leader node (with current toil-vg master)
 ```
 scripts/create-ec2-leader.sh $LEADER $KEYPAIR_NAME
 ```
+### Construction
 
 Make a pair of HG002 haplotype threads (for chromosomes 1-22) to simulate from
 ```
@@ -32,5 +35,11 @@ scripts/construct-hs37d5-ec2.py $TOIL_JOBSTORE $TOIL_OUTSTORE --leader $LEADER -
 Optionally make an HG002 sample graph as positive control (can be done in parallel to above on different leader/jobstore)
 ```
 scripts/construct-hs37d5-ec2.py $TOIL_JOBSTORE $TOIL_OUTSTORE --leader $LEADER --xg --gcsa --sample HG002 --sample_graph --out_name giab --chroms $(for i in $(seq 1 22); do echo $i; done)
+```
+### Simulation
+
+Simulate 10M read pairs from HG002
+```
+scripts/sim-ec2.py $TOIL_JOBSTORE $TOIL_OUTSTORE s3://${TOIL_OUTSTORE}/giab_HG002_haplo 10000000 --leader $LEADER
 ```
 
