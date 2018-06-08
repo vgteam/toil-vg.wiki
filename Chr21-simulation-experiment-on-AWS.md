@@ -4,7 +4,7 @@ This sequence of commands will construct graphs, simulate reads, and generate va
      scripts/create-ec2-leader.sh leader my-keypair-name
 
      #Construct thread graphs from which to simulate from
-     scripts/construct-hs37d5-baseline-ec2.py my-job-store my-out-store --leader leader --chroms 21 --control HG00096
+     scripts/construct-hs37d5-ec2.py my-job-store my-out-store --leader leader --chroms 21 --sample HG002 --haplo_graph --xg --out_name baseline
 
      #Construct test graphs to use for mapping
      scripts/construct-hs37d5-ec2.py my-job-store my-out-store --leader leader --chroms 21 --control HG00096 --gcsa --xg
