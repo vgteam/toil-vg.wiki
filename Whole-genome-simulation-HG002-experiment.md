@@ -42,4 +42,9 @@ Simulate 10M read pairs from HG002
 ```
 scripts/sim-ec2.py $TOIL_JOBSTORE $TOIL_OUTSTORE s3://${TOIL_OUTSTORE}/giab_HG002_haplo 10000000 --leader $LEADER
 ```
+### Mapping Evaluation
 
+Make ROC-plots using the graphs and simulated reads
+```
+scripts/mapeval-ec2.py $TOIL_JOBSTORE $TOIL_OUTSTORE s3://{TOIL_OUTSTORE}/giab_HG002_haplo_sim_10.0M_trained-p570-v65-i0.002-I.fq.gz --leader $LEADER --outname mapeval --fasta ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz --index_bases s3://${TOIL_OUTSTORE}/snp1kg s3://${TOIL_OUTSTORE}/primary --names snp1kg primary
+```
