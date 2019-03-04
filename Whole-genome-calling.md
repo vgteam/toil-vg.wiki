@@ -9,11 +9,14 @@ toil-vg call $TOIL_JS PATH-TO-XG SAMPLE-NAME $TOIL_OS --gams WHOLE-GENOME.gam --
 
 Use the `--recall` option to call SVs (that are already in the graph).
 
-The steps performed by `toil-vg call` are outlined below (see https://github.com/vgteam/toil-vg/blob/master/src/toil_vg/vg_call.py for the exact steps), or run `toil-vg call` with `--realTimeLogging` enabled on a small example and grep `Docker Run` from the output to see the command-line tools run.
+The steps performed by `toil-vg call` are described below (see https://github.com/vgteam/toil-vg/blob/master/src/toil_vg/vg_call.py for the exact steps), or run `toil-vg call` with `--realTimeLogging` enabled on a small example and grep `Docker Run` from the output to see the command-line tools run.
+
+Most commands take `-t` to specify the number of threads.  I've hardcoded a few options below, and probably forgot others.  The config and Python are where to find the more complete options and descriptions.   
 
 #### 1) Indexing the GAM
 
 First, the GAM must be sorted and indexed with `vg gamsort`
+
 ```
 vg gamsort INPUT-GAM -i INPUT-GAM.sorted.gai > INPUT-GAM.sorted.gam
 ```
@@ -51,7 +54,7 @@ A line from the BED file above contains all the information necessary to call th
 
 ```
 vg index chunk.vg -x chunk.xg
-vg filter chunk.gam -r 0.9 -fu -m 1 -q 15 -D 999 > filtered.gam
+vg filter chunk.gam -r 0.9 -fu -m 1 -q 15 -D 999 -x chunk.xg > filtered.gam
 ```
 
 Then augmenting the graph
