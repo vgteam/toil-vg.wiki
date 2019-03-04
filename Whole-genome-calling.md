@@ -68,6 +68,8 @@ vg call chunk_aug.vg -z chunk.trans -s chunk.support -c CHROMOSOME-NAME -r CHROM
 
 `CHROMOSOME-NAME` can be inferred from the BED file (first column).  `OFFSET` can be inferred from the BED file (second column, add one to convert from 0-based BED to 1-based VCF)
 
+`vg genotype` can be used instead of `vg call`.  It is slower and takes more memory, but if the GAM is passed in with `-G`, `vg augment` is not necessary.  It usually performs better on SNPs and small indels than `vg call`.  Only `vg call` can be used to SVs. 
+
 #### 4) Indexing each chunk
 
 Now sort the VCF
