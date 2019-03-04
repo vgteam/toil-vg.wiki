@@ -21,6 +21,8 @@ First, the GAM must be sorted and indexed with `vg gamsort`
 vg gamsort INPUT-GAM -i INPUT-GAM.sorted.gai > INPUT-GAM.sorted.gam
 ```
 
+This can take several hours, but only needs to be done once.  If `toil-vg call` finds a .gai, it skips this step.  The GAM can be a whole genome or a single chromosome, the remaining steps are unchanged.  
+
 #### 2) Chunking the GAM
 
 Next, the xg and indexed GAM are split up into overlapping 2.5 Megabase chunks with `vg chunk`. 
