@@ -11,7 +11,10 @@ Use the `--recall` option to call SVs (that are already in the graph).
 
 The steps performed by `toil-vg call` are described below (see https://github.com/vgteam/toil-vg/blob/master/src/toil_vg/vg_call.py for the exact steps), or run `toil-vg call` with `--realTimeLogging` enabled on a small example and grep `Docker Run` from the output to see the command-line tools run.
 
-Most commands take `-t` to specify the number of threads.  I've hardcoded a few options below, and probably forgot others.  The config and Python are where to find the more complete options and descriptions.   
+Most commands take `-t` to specify the number of threads.  I've hardcoded a few options below, and probably forgot others.  The config and Python are where to find the more complete options and descriptions.  
+
+In summary, `vg chunk` is used to split the input xg and GAM into a bunch of chunks.  Each one has a .vg and .gam.  A vcf is made for each chunk with `vg call` and they are merged together.   
+ 
 
 #### 1) Indexing the GAM
 
@@ -52,7 +55,7 @@ The `OUTPUT_BED` file will contain the information for each calling job.  The fi
 
 #### 3) Calling each chunk
 
-A line from the BED file above contains all the information necessary to call the chunk.  The default options for everything are specified in vg_config.py, and are different for SNPs and SVs.  The first step to calling is filtering the gam.  This step isn't as useful as it used to be do to improvements in vg, but still improves calling small variants on some benchmarks
+A line from the BED file above contains all the information necessary to call the chunk.  The default options for everything are specified in vg_config.py, and are different for SNPs and SVs.  The first step to calling is filtering the gam.  This step isn't as useful as it used to be due to improvements in vg, but still improves calling small variants on some benchmarks
 
 ```
 vg index chunk.vg -x chunk.xg
