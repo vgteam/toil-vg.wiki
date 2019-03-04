@@ -1,0 +1,109 @@
+### Toil-vg call
+
+`vg call` and `vg genotype` do not scale beyond graphs of a few megabases.  The next generation of callers will hopefully be able to leverage the newer indexes in vg to get around this limitation, but in the meantime we split the input up with `vg chunk` a priori.  This also helps to distribute computation to different processes. 
+
+To call a whole genome, pass the gam with `--gams` and a list of chromosome names with `--chroms`, along with the xg and sample name.  Toil boilerplate as described in the README applies for AWS:
+```
+toil-vg call $TOIL_JS PATH-TO-XG SAMPLE-NAME $TOIL_OS --gams WHOLE-GENOME.gam --chroms $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}; done)
+```
+
+Use the `--recall` option to call SVs (that are already in the graph).
+
+The steps performed by `toil-vg call` are outlined below (see https://github.com/vgteam/toil-vg/blob/master/src/toil_vg/vg_call.py for the exact steps), or run `toil-vg call` with `--realTimeLogging` enabled on a small example and grep `Docker Run` from the output to see the command-line tools run.
+
+#### 1) Indexing the GAM
+
+First, the GAM must be sorted and indexed with `vg gamsort`
+```
+vg gamsort INPUT-GAM -i INPUT-GAM.sorted.gai > INPUT-GAM.sorted.gam
+```
+
+#### 2) Chunking the GAM
+
+Next, the xg and indexed GAM are split up into overlapping 2.5 Megabase chunks with `vg chunk`. 
+
+Note that PATH_LIST is a text file with the name of each chromosome to call, one per line, ex
+```
+chr1
+chr2
+chr3 ...
+```
+
+```
+vg chunk -x INPUT-XG \
+-a INPUT-GAM.sorted.gam \
+-P PATH_LIST \
+-c 50 \
+-g \
+-s 2500000 \
+-o 100000 \
+-b call_chunk \
+-t THREADS \
+-E OUTPUT_BED \
+-f
+```
+
+The `OUTPUT_BED` file will contain the information for each calling job.  The first 3 columns are the BED coordinates of the chunk, the 4th column is the path of the GAM file for the chunk (replace .gam in this path to get the path of the .vg file of the chunk). 
+
+#### 3) Calling each chunk
+
+A line from the BED file above contains all the information necessary to call the chunk.  The default options for everything are specified in vg_config.py, and are different for SNPs and SVs.  The first step to calling is augmenting the graph
+
+```
+vg augment chunk.vg chunk.gam -q 10 -Z chunk.trans -S chunk.support > chunk_aug.vg
+```
+
+Then the output can be used to make the VCF
+
+```
+vg call chunk_aug.vg -z chunk.trans -s chunk.support -c CHROMOSOME-NAME -r CHROMOSOME-NAME -l CHROMOSOME-LENGTH -o OFFSET > chunk.vcf
+```
+
+`CHROMOSOME-NAME` can be inferred from the BED file (first chromosome).  `OFFSET` can be inferred from the BED file (second column, add one to convert from 0-based BED to 1-based VCF)
+
+#### 4) Indexing each chunk
+
+Now sort the VCF
+```
+head -10000 chunk.vcf | grep "^#"; cat $@ | grep -v "^#" | sort -k1,1d -k2,2n | bgzip > sorted.vcf.gz
+```
+
+Then index it
+```
+tabix -f -p vcf sorted.vcf.gz
+```
+
+#### 5) Clip each chunk
+
+Because of the overlap, we must clip chunks so they exactly represent the regions.
+
+The clipped offset of the *chunk_i*th BED chunk would be 
+```
+clipped_chunk_offset = chunk_i * 2500000 - chunk_i * 100000
+```
+
+That's enough to extract the region of interest from our VCF
+
+```
+bcftools view sorted.vcf.gz -t CHROMOSOME-NAME:START-END > clipped.vcf
+```
+
+where 
+
+```
+START=clipped_chunk_offset + 1 (+ 50000 if not the first chunk)
+END=clipped_chunk_offset + 2500000 -1 (-50000 if not last chunk)
+```
+
+The offset computation here is using the chunk size and half the overlap.  In hindsight, it could be simplified by not creating overlapping chunks and boosting the context expansion (-c) in vg chunk, but this hasn't been tested. 
+
+#### 6) Merge the chunks
+
+```
+bcftools concat clipped1.vcf.gz clipped2.vcf.gz ....
+```
+
+
+
+
+
