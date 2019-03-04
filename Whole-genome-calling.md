@@ -47,10 +47,17 @@ The `OUTPUT_BED` file will contain the information for each calling job.  The fi
 
 #### 3) Calling each chunk
 
-A line from the BED file above contains all the information necessary to call the chunk.  The default options for everything are specified in vg_config.py, and are different for SNPs and SVs.  The first step to calling is augmenting the graph
+A line from the BED file above contains all the information necessary to call the chunk.  The default options for everything are specified in vg_config.py, and are different for SNPs and SVs.  The first step to calling is filtering the gam.  This step isn't as useful as it used to be do to improvements in vg, but still improves calling small variants on some benchmarks
 
 ```
-vg augment chunk.vg chunk.gam -q 10 -Z chunk.trans -S chunk.support > chunk_aug.vg
+vg index chunk.vg -x chunk.xg
+vg filter chunk.gam -r 0.9 -fu -m 1 -q 15 -D 999 > filtered.gam
+```
+
+Then augmenting the graph
+
+```
+vg augment chunk.vg filtered.gam -q 10 -Z chunk.trans -S chunk.support > chunk_aug.vg
 ```
 
 Then the output can be used to make the VCF
@@ -59,7 +66,7 @@ Then the output can be used to make the VCF
 vg call chunk_aug.vg -z chunk.trans -s chunk.support -c CHROMOSOME-NAME -r CHROMOSOME-NAME -l CHROMOSOME-LENGTH -o OFFSET > chunk.vcf
 ```
 
-`CHROMOSOME-NAME` can be inferred from the BED file (first chromosome).  `OFFSET` can be inferred from the BED file (second column, add one to convert from 0-based BED to 1-based VCF)
+`CHROMOSOME-NAME` can be inferred from the BED file (first column).  `OFFSET` can be inferred from the BED file (second column, add one to convert from 0-based BED to 1-based VCF)
 
 #### 4) Indexing each chunk
 
