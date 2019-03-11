@@ -74,7 +74,7 @@ Then the output can be used to make the VCF
 vg call chunk_aug.vg -z chunk.trans -s chunk.support -c CHROMOSOME-NAME -r CHROMOSOME-NAME -l CHROMOSOME-LENGTH -o OFFSET > chunk.vcf
 ```
 
-`CHROMOSOME-NAME` can be inferred from the BED file (first column).  `OFFSET` can be inferred from the BED file (second column, add one to convert from 0-based BED to 1-based VCF)
+`CHROMOSOME-NAME` can be inferred from the BED file (first column).  `CHROMOSOME-LENGTH` is the total length of the chromosome.  It can be inferred from the BED file too.  toil-vg does this by reading each line of the bed file and storing the minimum and maximum position for each chromosome, and computing size using that (see `path_bounds` and `path_size` variables in `vg_call.py`).  `OFFSET` can be inferred from the BED file (second column).
 
 `vg genotype` can be used instead of `vg call`.  It is slower and takes more memory, but if the GAM is passed in with `-G`, `vg augment` is not necessary.  It usually performs better on SNPs and small indels than `vg call`.  Only `vg call` can be used to SVs. 
 
