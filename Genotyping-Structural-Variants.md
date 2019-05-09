@@ -1,0 +1,37 @@
+## SV Genotyping with toil-vg
+
+toil-vg can be used to estimate the genotypes of a given set of variants from short read alignment data from a single sample.  The process is as follows:
+* Create and index graph from VCF using `toil-vg construct`
+* Map reads to graph using `toil-vg map`
+* Compute genotypes for each variant in the input MAP using `toil-vg call`
+
+### Chromosome 22 HG002 GIAB example
+
+This example shows how to genotype chromosome 22 from HG002 using the GIAB VCF.  It can be run locally on most systems.  It is straightforward to specify additional chromosomes on the command lines, though this is best done on the cloud. Some of the Toil options required are explained in the toil-vg [README](https://github.com/vgteam/toil-vg).  Example scripts for whole-genome SV genotyping on AWS can be [found here](https://github.com/vgteam/sv-genotyping-paper/tree/master/human/toil-scripts).
+
+We begin by constructing and indexing the GIAB SV chr22 graph:
+
+```
+rm -rf ./jobStore ; toil-vg construct ./jobStore . --vcf ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz --fasta ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/reference/human_g1k_v37.fasta.gz --regions 22 --out_name GIAB --xg_index --realTimeLogging --pangenome --flat_alts --container Docker --handle_svs --alt_path_gam_index --validate --normalize --merge_graphs --gcsa_index_cores $(nproc)
+```
+
+Next, we extract 30X chromosome 22 reads from the GIAB BAM.  
+
+```
+samtools view ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG002.hs37d5.300x.bam  22 -s 1.10 -O BAM > HG002_chr22_30X.bam 
+```
+
+Then we map these reads to the graph to produce a GAM.
+```
+rm -rf jobStore ; toil-vg map HG002 ./GIAB.xg ./GIAB.gcsa . --bam_input_reads ./ HG002_chr22_30X.bam --interleaved --alignment_cores $(nproc) --single_reads_chunk --realTimeLogging
+```
+
+We can then genotype the VCF.  Note that the VCF we genotype (specified below with `--genotype_vcf` must be the same VCF, or a subset thereof, that was used to construct the graph). 
+```
+rm -rf jobStore ; toil-vg call ./GIAB.xg HG002 . --chroms 22 --gams HG002_default.gam --genotype_vcf ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz --alt_path_gam ./GIAB_alts.gam --realTimeLogging
+```
+
+The output genotypes will be in HG002.vcf.gz
+
+```
+  
