@@ -14,7 +14,7 @@ This example shows how to genotype chromosome 22 from HG002 using the GIAB VCF. 
 We begin by constructing and indexing the GIAB SV chr22 graph:
 
 ```
-rm -rf ./jobStore ; toil-vg construct ./jobStore . --vcf ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz --fasta ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/reference/human_g1k_v37.fasta.gz --regions 22 --out_name GIAB --xg_index --realTimeLogging --pangenome --flat_alts --container Docker --handle_svs --alt_path_gam_index --validate --normalize --merge_graphs --gcsa_index_cores $(nproc)
+rm -rf ./jobStore ; toil-vg construct ./jobStore . --vcf ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz --fasta ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/reference/human_g1k_v37.fasta.gz --regions 22 --out_name GIAB --xg_index --realTimeLogging --pangenome --flat_alts --handle_svs --alt_path_gam_index --validate --normalize --merge_graphs --gcsa_index_cores $(nproc)
 ```
 
 Next, we extract 30X chromosome 22 reads from the GIAB BAM.  
