@@ -18,7 +18,7 @@ rm -rf ./jobStore ; toil-vg construct ./jobStore . --vcf ftp://ftp-trace.ncbi.nl
 Next, we extract 30X chromosome 22 reads from the GIAB BAM.  
 
 ```
-samtools view ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG002.hs37d5.300x.bam  22 -s 1.10 -O BAM > HG002_chr22_30X.bam 
+samtools view ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG002.hs37d5.300x.bam  22 -s 1.10 -h -O BAM > HG002_chr22_30X.bam 
 ```
 
 Then we map these reads to the graph to produce a GAM.
