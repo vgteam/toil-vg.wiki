@@ -7,11 +7,11 @@ toil-vg can be used to estimate the genotypes of a given set of variants from sh
 
 ### Chromosome 22 HG002 GIAB example
 
-This example shows how to genotype chromosome 22 from HG002 using the GIAB VCF.  It can be run locally on most systems.  It takes roughly 30 minutes overall on my 8-core I7 desktop. It is straightforward to specify additional chromosomes on the command lines, though this is best done on the cloud. Some of the Toil options required are explained in the toil-vg [README](https://github.com/vgteam/toil-vg).  Example scripts for whole-genome SV genotyping on AWS can be [found here](https://github.com/vgteam/sv-genotyping-paper/tree/master/human/toil-scripts).
+This example shows how to genotype chromosome 22 from HG002 using the GIAB VCF.  It can be run locally on most systems.  It takes roughly 30 minutes overall on my 8-core I7 desktop. It is straightforward to specify additional chromosomes on the command lines, though this is best done on the cloud. Some of the Toil options required for doing so are explained in the toil-vg [README](https://github.com/vgteam/toil-vg).  Example scripts for whole-genome SV genotyping on AWS can be [found here](https://github.com/vgteam/sv-genotyping-paper/tree/master/human/toil-scripts).
 
-The sample we are genotyping, HG002, is in the original VCF.  This is not necessary, as any sample can be genotyped against these variants.  Using HG002 allows us to compute the accuracy (of vg versus the GIAB calls) in the final step, however.
+The sample we are genotyping, HG002, is in the original VCF.  This is not a requirement, as any sample can be genotyped against any VCF.  Using HG002 allows us to easily compute the accuracy (of vg versus the GIAB calls) in the final step, however.
 
-*In general it is best to represent insertions and deletions explicitly in the input VCF if possible.  vg supports symbolic alleles (enabled with `--handle_svs` in `toil-vg construct`), but it often doesn't work in practice as the VCF spec is so loose.  This is not an issue for GIAB as it does not use symbolic alleles.* 
+*In general it is best to represent insertions and deletions explicitly in the input VCF if possible.  vg supports symbolic alleles (enabled with `--handle_svs` in `toil-vg construct`), but it often doesn't work in practice as the VCF spec is so loose, and the interface is not presently enabled in `toil-vg call`.  This is not an issue for GIAB as it does not use symbolic alleles.* 
 
 We begin by constructing and indexing the GIAB SV chr22 graph.  GCSA indexing requires several gigs of scratch space, so the `--workDir .` option below my need to be adjusted accordingly:
 
@@ -30,7 +30,7 @@ Then we map these reads to the graph to produce a GAM.
 rm -rf jobStore ; toil-vg map ./jobStore HG002 ./GIAB.xg ./GIAB.gcsa . --bam_input_reads ./HG002_chr22_30X.bam --interleaved --alignment_cores $(nproc) --single_reads_chunk --realTimeLogging
 ```
 
-We can then genotype the VCF.  Note that the VCF we genotype (specified below with `--genotype_vcf` must be the same VCF, or a subset thereof, that was used to construct the graph). 
+We can then genotype the VCF.  Note that the VCF we genotype (specified below with `--genotype_vcf`) must be the same VCF, or a subset thereof, that was used to construct the graph. 
 ```
 rm -rf jobStore ; toil-vg call ./jobStore ./GIAB.xg HG002 . --chroms 22 --gams HG002_default.gam --genotype_vcf ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz --alt_path_gam ./GIAB_alts.gam --realTimeLogging --call_chunk_cores $(nproc)
 ```
