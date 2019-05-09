@@ -9,6 +9,8 @@ toil-vg can be used to estimate the genotypes of a given set of variants from sh
 
 This example shows how to genotype chromosome 22 from HG002 using the GIAB VCF.  It can be run locally on most systems.  It is straightforward to specify additional chromosomes on the command lines, though this is best done on the cloud. Some of the Toil options required are explained in the toil-vg [README](https://github.com/vgteam/toil-vg).  Example scripts for whole-genome SV genotyping on AWS can be [found here](https://github.com/vgteam/sv-genotyping-paper/tree/master/human/toil-scripts).
 
+*In general it is best to represent insertions and deletions explicitly in the input VCF if possible.  vg supports symbolic alleles (enabled with `--handle_svs` in `toil-vg construct`), but it often doesn't work in practice as the VCF spec is so loose.  This is not an issue for GIAB as it does not use symbolic alleles.* 
+
 We begin by constructing and indexing the GIAB SV chr22 graph:
 
 ```
@@ -31,7 +33,12 @@ We can then genotype the VCF.  Note that the VCF we genotype (specified below wi
 rm -rf jobStore ; toil-vg call ./GIAB.xg HG002 . --chroms 22 --gams HG002_default.gam --genotype_vcf ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz --alt_path_gam ./GIAB_alts.gam --realTimeLogging
 ```
 
-The output genotypes will be in HG002.vcf.gz
-
+The output genotypes will be in HG002.vcf.gz.  They can be compared back to the original GIAB genotypes as follows
 ```
-  
+wget ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz
+bcftools view NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz -r 22 -O z > giab_chr22.vcf.gz
+tabix -f -p vcf giab_chr22.vcf.gz
+rm -rf jobStore ; toil-vg vcfeval ./jobStore . --vcfeval_baseline ./giab_chr22.vcf.gz --calls_vcf ./HG002.vcf.gz --genotype_eval --sveval --sample HG002 --realTimeLogging
+```
+
+The evaluation results will be in `sv_accuracy.tsv` and `sv_evaluation.tar.gz`
