@@ -6,4 +6,6 @@ Welcome to the toil-vg wiki!
 ### Simulation experiments
 * [Chromosome 21 simulation examples](https://github.com/vgteam/toil-vg/wiki/Chr21-simulation-experiment-on-AWS)
 
+### Genotyping Structural Variants
+* [Genome In A Bottle SV genotyping example](https://github.com/vgteam/toil-vg/wiki/Genotyping-Structural-Variants)
 
