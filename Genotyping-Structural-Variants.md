@@ -38,9 +38,16 @@ rm -rf jobStore ; toil-vg call ./jobStore ./GIAB.xg HG002 . --chroms 22 --gams H
 The output genotypes will be in HG002.vcf.gz.  They can be compared back to the original GIAB genotypes as follows
 ```
 wget ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz
-bcftools view NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz -r 22 -O z > giab_chr22.vcf.gz
+bcftools view HG002_SVs_Tier1_v0.6.vcf.gz -t 22 -O z > giab_chr22.vcf.gz
 tabix -f -p vcf giab_chr22.vcf.gz
-rm -rf jobStore ; toil-vg vcfeval ./jobStore . --vcfeval_baseline ./giab_chr22.vcf.gz --calls_vcf ./HG002.vcf.gz --genotype_eval --sveval --sample HG002 --realTimeLogging
+rm -rf jobStore ; toil-vg vcfeval ./jobStore . --vcfeval_baseline ./giab_chr22.vcf.gz --call_vcf ./HG002.vcf.gz --genotype_eval --sveval --vcfeval_sample HG002 --realTimeLogging
 ```
 
 The evaluation results will be in `sv_accuracy.tsv` and `sv_evaluation.tar.gz`
+```
+cat sv_accuracy.tsv
+type	TP	TP.baseline	FP	FN	precision	recall	F1
+Total	536	549	387	300	0.5807	0.6466	0.6119
+INS	278	283	214	161	0.565	0.6374	0.599
+DEL	258	266	173	139	0.5986	0.6568	0.6264
+```
