@@ -7,7 +7,7 @@ toil-vg can be used to estimate the genotypes of a given set of variants from sh
 
 ### Chromosome 22 HG002 GIAB example
 
-This example shows how to genotype chromosome 22 from HG002 using the GIAB VCF.  It can be run locally on most systems.  It takes roughly 30 minutes overall on my 8-core I7 desktop. It is straightforward to specify additional chromosomes on the command lines, though this is best done on the cloud. Some of the Toil options required for doing so are explained in the toil-vg [README](https://github.com/vgteam/toil-vg).  Example scripts for whole-genome SV genotyping on AWS can be [found here](https://github.com/vgteam/sv-genotyping-paper/tree/master/human/toil-scripts).
+This example shows how to genotype chromosome 22 from HG002 using the GIAB VCF.  It can be run locally on most systems.  It takes roughly 40 minutes overall on my 8-core I7 desktop. It is straightforward to specify additional chromosomes on the command lines, though this is best done on the cloud. Some of the Toil options required for doing so are explained in the toil-vg [README](https://github.com/vgteam/toil-vg).  Example scripts for whole-genome SV genotyping on AWS can be [found here](https://github.com/vgteam/sv-genotyping-paper/tree/master/human/toil-scripts).
 
 The sample we are genotyping, HG002, is in the original VCF.  This is not a requirement, as any sample can be genotyped against any VCF.  Using HG002 allows us to easily compute the accuracy (of vg versus the GIAB calls) in the final step, however.
 
