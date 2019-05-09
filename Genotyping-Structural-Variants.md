@@ -30,7 +30,7 @@ Then we map these reads to the graph to produce a GAM.
 rm -rf jobStore ; toil-vg map ./jobStore HG002 ./GIAB.xg ./GIAB.gcsa . --bam_input_reads ./HG002_chr22_30X.bam --interleaved --alignment_cores $(nproc) --single_reads_chunk --realTimeLogging
 ```
 
-We can then genotype the VCF.  Note that the VCF we genotype (specified below with `--genotype_vcf`) must be the same VCF, or a subset thereof, that was used to construct the graph. 
+We can then genotype the VCF.  Note that the VCF we genotype (specified below with `--genotype_vcf`) must be the same VCF, or a subset thereof, that was used to construct the graph. Running the command below without specifying the `--genotype_vcf` option will call small variants from the reads in addition to SVs in the graph.
 ```
 rm -rf jobStore ; toil-vg call ./jobStore ./GIAB.xg HG002 . --chroms 22 --gams HG002_default.gam --genotype_vcf ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz --alt_path_gam ./GIAB_alts.gam --realTimeLogging --call_chunk_cores $(nproc)
 ```
