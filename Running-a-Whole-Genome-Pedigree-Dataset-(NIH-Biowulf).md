@@ -7,7 +7,7 @@ cd /data/$USER
 Launch an interactive session on Biowulf and load requisite Biowulf modules:
 ```
 sinteractive
-module load git python/2.7
+module load git python/3.7
 ```
 Clone the github repo and create a work directory for running the toil-vg pedigree workflow:
 ```
