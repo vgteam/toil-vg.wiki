@@ -40,6 +40,13 @@ CD into cohort work directory and setup input variables.
 The `SIBLING_ID_LIST` bash array variable needs to list the proband and sibling ids in a space-delimited manner. The proband must be listed first. For example, if the pedigree has one proband `UDP_PROBAND` and 2 additional siblings `UDP_SIB_1` and `UDP_SIB_2`:
 SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2").
 
+For the analysis part of the workflow a few additional inputs are required:
+The `SIBLING_GENDERS` bash array needs to list the proband and sibling genders (0 for male, 1 for female). Must follow same order as `SIBLING_ID_LIST`.
+The `SIBLING_AFFECTED` bash array needs to list the proband and sibling affected status (0 for unaffected, 1 for affected). Must follow same order as `SIBLING_ID_LIST`.
+The `CHROM_ANNOT_DIR` bash string needs to contain the full path to the 'Chromosome_Files_hg19' directory.
+The `EDIT_ANNOT_DIR` bash string needs to contain the full path to the 'MultiEditor' directory.
+The `CADD_DATA_DIR` bash string needs to contain the full path to the 'CADD-scripts-master' directory.
+
 For one of the input variables the `PED_FILE` must point to a valid `.ped` file in the form of the `COHORT_ID.ped` or `PROBAND_SAMPLE_ID.ped` naming scheme and must follow the tab-delimited [PED file format](https://whatshap.readthedocs.io/en/latest/guide.html#ped-file-format). The `.ped` file needs to only contain the mother-father-proband trio set of samples. For example the HG002 trio `.ped` file looks like the following where the proband is `HG002` the father is `HG003` and the mother is `HG004`:
 ```
 #Family ID  Father  Mother  Sex[1=M]    Affected[2=A]
@@ -52,14 +59,19 @@ Setup input variables
 MATERNAL_SAMPLE_NAME="UDP_MOM"
 PATERNAL_SAMPLE_NAME="UDP_DAD"
 SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
+SIBLING_GENDERS=(0 0 0)
+SIBLING_AFFECTED=(1 0 0)
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_toil_vg_run/workflow_inputs"
 COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
 PED_FILE="${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}.ped"
+CHROM_ANNOT_DIR="/PATH/TO/Chromosome_Files_hg19"
+EDIT_ANNOT_DIR="/PATH/TO/MultiEditor"
+CADD_DATA_DIR="/PATH/TO/CADD-scripts-master"
 ```
 Setup workflow bash script
 ```
-${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -s "${SIBLING_ID_LIST[*]}" -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -c ${PED_FILE} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR}
+${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -s "${SIBLING_ID_LIST[*]}" -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -i ${SIBLING_GENDERS} -b ${SIBLING_AFFECTED} -a ${CHROM_ANNOT_DIR} -e ${EDIT_ANNOT_DIR} -d ${CADD_DATA_DIR} -c ${PED_FILE} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR}
 ```
 Run the cohort mapping and variant calling workflow
 ```
@@ -86,17 +98,22 @@ To rerun a workflow you can either rerun the helper script to regenerate the wor
 MATERNAL_SAMPLE_NAME="UDP_MOM"
 PATERNAL_SAMPLE_NAME="UDP_DAD"
 SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
+SIBLING_GENDERS=(0 0 0)
+SIBLING_AFFECTED=(1 0 0)
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_toil_vg_run/workflow_inputs"
 COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
 PED_FILE="${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}.ped"
+CHROM_ANNOT_DIR="/PATH/TO/Chromosome_Files_hg19"
+EDIT_ANNOT_DIR="/PATH/TO/MultiEditor"
+CADD_DATA_DIR="/PATH/TO/CADD-scripts-master"
 
-${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -s "${SIBLING_ID_LIST[*]}" -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -c ${PED_FILE} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR} -r
+${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -s "${SIBLING_ID_LIST[*]}" -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -i ${SIBLING_GENDERS} -b ${SIBLING_AFFECTED} -a ${CHROM_ANNOT_DIR} -e ${EDIT_ANNOT_DIR} -d ${CADD_DATA_DIR} -c ${PED_FILE} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR} -r
 
 cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${SIBLING_ID_LIST[0]}_pedigree_workflow.sh
 ```
-OR you can manually rerun it by simply adding the `--restart` flag to the file `${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_pedigree_workflow.sh` and rerunning that workflow script:
+OR you can manually rerun it by simply adding the `--restart` flag to the `toil-vg` command within the bash script file `${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_pedigree_workflow.sh` and rerunning that workflow script:
 ```
 cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${SIBLING_ID_LIST[0]}_pedigree_workflow.sh
