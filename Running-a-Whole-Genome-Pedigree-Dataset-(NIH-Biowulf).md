@@ -13,7 +13,7 @@ Clone the github repo and create a work directory for running the toil-vg pedigr
 ```
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 mkdir -p ${TOIL_VG_DIR} && cd ${TOIL_VG_DIR}
-git clone --single-branch --branch vg_pedigree_workflow https://github.com/vgteam/toil-vg.git  
+git clone --single-branch --branch vg_pedigree_workflow_dev https://github.com/vgteam/toil-vg.git  
 ```
 Download workflow inputs and set up toil-vg virtual environment to run toil-vg workflows:
 ```
