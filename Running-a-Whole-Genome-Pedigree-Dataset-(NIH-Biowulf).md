@@ -35,6 +35,21 @@ COHORT_INPUT_DATA="/PATH/TO/DIRECTORY/CONTAINING/INPUT/READS/"
 ${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_input_reads.sh -l "${COHORT_NAMES_LIST[*]}" -w ${COHORT_WORKFLOW_DIR} -c ${COHORT_INPUT_DATA}
 ```
 
+If the read setup script doesn't work for your given data, you can manually add them or soft-link them to the following file structure.
+The read data should be organized as the following for the previously-given example cohort names:
+```
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_MATERNAL_read_pair_1.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_MATERNAL_read_pair_2.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_PATERNAL_read_pair_1.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_PATERNAL_read_pair_2.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_PROBAND_read_pair_1.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_PROBAND_read_pair_2.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_SIB_1_read_pair_1.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_SIB_1_read_pair_2.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_SIB_2_read_pair_1.fq.gz
+${COHORT_WORKFLOW_DIR}/input_reads/UDP_SIB_2_read_pair_2.fq.gz
+```
+
 ## Running the Workflow
 CD into cohort work directory and setup input variables.
 The `SIBLING_ID_LIST` bash array variable needs to list the proband and sibling ids in a space-delimited manner. The proband must be listed first. For example, if the pedigree has one proband `UDP_PROBAND` and 2 additional siblings `UDP_SIB_1` and `UDP_SIB_2`:
@@ -56,8 +71,8 @@ HG002   HG004   0   0   2   1
 ```
 Setup input variables
 ```
-MATERNAL_SAMPLE_NAME="UDP_MOM"
-PATERNAL_SAMPLE_NAME="UDP_DAD"
+MATERNAL_SAMPLE_NAME="UDP_MATERNAL"
+PATERNAL_SAMPLE_NAME="UDP_PATERNAL"
 SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
 SIBLING_GENDERS=(0 0 0)
 SIBLING_AFFECTED=(1 0 0)
