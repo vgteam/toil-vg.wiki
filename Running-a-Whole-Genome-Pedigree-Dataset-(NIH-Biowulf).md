@@ -1,13 +1,13 @@
 ## Setup Instructions
+To start, launch an interactive session on Biowulf and load requisite Biowulf modules for environment and input data setup:
+```
+sinteractive
+module load git python/3.7
+```
 #### Setup the main working directory
 cd into a directory with at least 2 TB of allocated Disk space
 ```
 cd /data/$USER
-```
-Launch an interactive session on Biowulf and load requisite Biowulf modules:
-```
-sinteractive
-module load git python/3.7
 ```
 Clone the github repo and create a work directory for running the toil-vg pedigree workflow:
 ```
@@ -19,7 +19,6 @@ Download workflow inputs and set up toil-vg virtual environment to run toil-vg w
 ```
 WORKFLOW_INPUT_DIR="/data/$USER/test_toil_vg_run/workflow_inputs"
 ${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_toil_vg.sh -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR}
-exit
 ```
 
 #### Input Read Setup Instructions
