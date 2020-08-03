@@ -17,6 +17,7 @@ git clone --single-branch --branch vg_pedigree_workflow_dev https://github.com/v
 ```
 Download workflow inputs and set up toil-vg virtual environment to run toil-vg workflows:
 ```
+TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_toil_vg_run/workflow_inputs"
 ${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_toil_vg.sh -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR}
 ```
@@ -69,6 +70,15 @@ HG002   HG003   0   0   1   1
 HG002   HG004   0   0   2   1
 ```
 Setup input variables
+*********
+NOTE (FOR INTRAMURAL USERS) Some alternative workflow inputs can be as follows:
+```
+WORKFLOW_INPUT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/toil_vg_inputs"
+CHROM_ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs/Chromosome_Files_hg19"
+EDIT_ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs/MultiEditor"
+CADD_DATA_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs/CADD-scripts-master"
+```
+*********
 ```
 MATERNAL_SAMPLE_NAME="UDP_MATERNAL"
 PATERNAL_SAMPLE_NAME="UDP_PATERNAL"
@@ -133,4 +143,24 @@ cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${SIBLING_ID_LIST[0]}_pedigree_workflow.sh
 ```
 
+#### Setting up without using the `setup_toil_vg.sh` helper script
+```
+sinteractive
+module load git python/3.7
+TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 
+
+if [ ! -d "${TOIL_VG_DIR}" ]; then
+    mkdir -p ${TOIL_VG_DIR}
+    chmod 2770 ${TOIL_VG_DIR}
+fi
+
+cd ${TOIL_VG_DIR}
+git clone --single-branch --branch vg_pedigree_workflow_dev https://github.com/vgteam/toil-vg.git
+git clone https://github.com/cmarkello/toil.git
+python3 -m venv toilvg_venv
+source toilvg_venv/bin/activate
+pip install ./toil
+pip install ./toil-vg
+deactivate
+```
