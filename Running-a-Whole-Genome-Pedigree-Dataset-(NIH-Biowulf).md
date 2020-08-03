@@ -71,7 +71,7 @@ HG002   HG004   0   0   2   1
 ```
 Setup input variables
 *********
-NOTE (FOR INTRAMURAL USERS) Some alternative workflow inputs can be as follows:
+NOTE (FOR INTRAMURAL USERS with `Udpbinfo` group access to the `/data/Udpbinfo` helix directory) Some alternative workflow inputs can be as follows:
 ```
 WORKFLOW_INPUT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/toil_vg_inputs"
 CHROM_ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs/Chromosome_Files_hg19"
