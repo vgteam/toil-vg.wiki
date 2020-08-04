@@ -105,7 +105,7 @@ COHORT_NAME="UDP****"
 COHORT_PED_FILE="${COHORT_WORKFLOW_DIR}/${COHORT_NAME}.ped"
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_toil_vg_run/workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
 CHROM_ANNOT_DIR="/PATH/TO/Chromosome_Files_hg19"
 EDIT_ANNOT_DIR="/PATH/TO/MultiEditor"
 CADD_DATA_DIR="/PATH/TO/CADD-scripts-master"
@@ -117,30 +117,30 @@ ${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -f $
 Run the cohort mapping and variant calling workflow
 ```
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${SIBLING_ID_LIST[0]}_pedigree_workflow.sh
+sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
 ```
 
 The final output files can be found in the following directory:
 ```
-${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_pedigree_outstore
+${COHORT_WORKFLOW_DIR}/${COHORT_NAME}_pedigree_outstore
 ```
 
 ## Troubleshooting
-Troubleshooting within Toil can unfortunately be a very tricky task. The log files for this example run would be located in `${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_pedigree_workflow.log` though they will likely not be the most informative to the real issue, they can act as a starting point to figuring out what really went wrong.
+Troubleshooting within Toil can unfortunately be a very tricky task. The log files for this example run would be located in `${COHORT_WORKFLOW_DIR}/${COHORT_NAME}_pedigree_workflow.log` though they will likely not be the most informative to the real issue, they can act as a starting point to figuring out what really went wrong.
 The general practice I use when looking at toil log files is to first look at the very latest line that contains the python traceback `Traceback (most recent call last):`. The traceback can tell you which toil job function in which source file the error occurred in.
 
 Also looking for `ERROR` lines immediately prior to the `Traceback` lines in the log should give helpful messages that are likely to pertain the software run within a container image that the error occurred in.
 
-You can also get more information by escalating the logger to use Toils debugger mode and rerunning the workflow script. To do this you will need to modify the workflow running script in `${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_pedigree_workflow.sh` to replace the line `--logInfo` with `--logDebug`.
+You can also get more information by escalating the logger to use Toils debugger mode and rerunning the workflow script. To do this you will need to modify the workflow running script in `${COHORT_WORKFLOW_DIR}/${COHORT_NAME}_pedigree_workflow.sh` to replace the line `--logInfo` with `--logDebug`.
 
 #### Restarting a workflow
 To rerun a workflow you can either rerun the helper script to regenerate the workflow script and rerun that script via the following (NOTE THE `-r` FLAG):
 ```
 COHORT_NAME="UDP_COHORT_NAME"
-COHORT_PED_FILE="${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}.ped"
+COHORT_PED_FILE="${COHORT_WORKFLOW_DIR}/${COHORT_NAME}.ped"
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_toil_vg_run/workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
 CHROM_ANNOT_DIR="/PATH/TO/Chromosome_Files_hg19"
 EDIT_ANNOT_DIR="/PATH/TO/MultiEditor"
 CADD_DATA_DIR="/PATH/TO/CADD-scripts-master"
@@ -148,12 +148,12 @@ CADD_DATA_DIR="/PATH/TO/CADD-scripts-master"
 ${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -r true -f ${COHORT_NAME} -c ${COHORT_PED_FILE} -w ${COHORT_WORKFLOW_DIR} -a ${CHROM_ANNOT_DIR} -e ${EDIT_ANNOT_DIR} -d ${CADD_DATA_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR}
 
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${SIBLING_ID_LIST[0]}_pedigree_workflow.sh
+sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
 ```
-OR you can manually rerun it by simply adding the `--restart` flag to the `toil-vg` command within the bash script file `${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_pedigree_workflow.sh` and rerunning that workflow script:
+OR you can manually rerun it by simply adding the `--restart` flag to the `toil-vg` command within the bash script file `${COHORT_WORKFLOW_DIR}/${COHORT_NAME}_pedigree_workflow.sh` and rerunning that workflow script:
 ```
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${SIBLING_ID_LIST[0]}_pedigree_workflow.sh
+sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
 ```
 
 
