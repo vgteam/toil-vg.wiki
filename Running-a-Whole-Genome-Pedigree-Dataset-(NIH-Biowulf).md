@@ -102,10 +102,10 @@ CADD_DATA_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigre
 *********
 ```
 COHORT_NAME="UDP****"
+COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
 COHORT_PED_FILE="${COHORT_WORKFLOW_DIR}/${COHORT_NAME}.ped"
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_toil_vg_run/workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
 CHROM_ANNOT_DIR="/PATH/TO/Chromosome_Files_hg19"
 EDIT_ANNOT_DIR="/PATH/TO/MultiEditor"
 CADD_DATA_DIR="/PATH/TO/CADD-scripts-master"
@@ -137,10 +137,10 @@ You can also get more information by escalating the logger to use Toils debugger
 To rerun a workflow you can either rerun the helper script to regenerate the workflow script and rerun that script via the following (NOTE THE `-r` FLAG):
 ```
 COHORT_NAME="UDP_COHORT_NAME"
+COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
 COHORT_PED_FILE="${COHORT_WORKFLOW_DIR}/${COHORT_NAME}.ped"
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_toil_vg_run/workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
 CHROM_ANNOT_DIR="/PATH/TO/Chromosome_Files_hg19"
 EDIT_ANNOT_DIR="/PATH/TO/MultiEditor"
 CADD_DATA_DIR="/PATH/TO/CADD-scripts-master"
