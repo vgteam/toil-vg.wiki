@@ -114,6 +114,12 @@ Setup workflow bash script
 ```
 ${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -f ${COHORT_NAME} -c ${COHORT_PED_FILE} -w ${COHORT_WORKFLOW_DIR} -a ${CHROM_ANNOT_DIR} -e ${EDIT_ANNOT_DIR} -d ${CADD_DATA_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR}
 ```
+##### (OPTIONAL) Dragen mode
+You can optionally use the dragen module installed within the nih biowulf system for variant calling by setting the `-i` flag for the `setup_pedigree_script.sh` input to `true`.
+Otherwise, setting it to false or not using the flag will instead use GATKs haplotype caller for variant calling by default.
+```
+${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -i true -f ${COHORT_NAME} -c ${COHORT_PED_FILE} -w ${COHORT_WORKFLOW_DIR} -a ${CHROM_ANNOT_DIR} -e ${EDIT_ANNOT_DIR} -d ${CADD_DATA_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR}
+```
 Run the cohort mapping and variant calling workflow
 ```
 cd ${COHORT_WORKFLOW_DIR}
