@@ -128,7 +128,7 @@ ${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -i t
 Run the cohort mapping and variant calling workflow
 ```
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
+sbatch --no-requeue --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
 ```
 
 The final output files can be found in the following directory:
@@ -159,12 +159,12 @@ CADD_DATA_DIR="/PATH/TO/CADD-scripts-master"
 ${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_pedigree_script.sh -r true -f ${COHORT_NAME} -c ${COHORT_PED_FILE} -w ${COHORT_WORKFLOW_DIR} -a ${CHROM_ANNOT_DIR} -e ${EDIT_ANNOT_DIR} -d ${CADD_DATA_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${TOIL_VG_DIR}
 
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
+sbatch --no-requeue --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
 ```
 OR you can manually rerun it by simply adding the `--restart` flag to the `toil-vg` command within the bash script file `${COHORT_WORKFLOW_DIR}/${COHORT_NAME}_pedigree_workflow.sh` and rerunning that workflow script:
 ```
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
+sbatch --no-requeue --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_pedigree_workflow.sh
 ```
 
 
