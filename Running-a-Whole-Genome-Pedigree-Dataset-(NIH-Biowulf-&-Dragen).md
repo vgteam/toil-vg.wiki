@@ -93,8 +93,8 @@ For the input variables the `COHORT_PED_FILE` must point to a valid `.ped` file 
 HG002   HG002   HG003   HG004   1   2
 HG002   HG003   0   0   1   1
 HG002   HG004   0   0   2   1
-HG002   SIB1    HG003   HG004   2   1
-HG002   SIB1    HG003   HG004   1   2
+HG002   SIB_1    HG003   HG004   2   1
+HG002   SIB_2    HG003   HG004   1   2
 ```
 Setup input variables
 *********
