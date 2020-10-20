@@ -92,8 +92,8 @@ For the input variables the `COHORT_PED_FILE` must point to a valid `.ped` file 
 HG002   HG002   HG003   HG004   1   2
 HG002   HG003   0   0   1   1
 HG002   HG004   0   0   2   1
-HG002   SIB1    HG003   HG004   2   1
-HG002   SIB1    HG003   HG004   1   2
+HG002   SIB_1    HG003   HG004   2   1
+HG002   SIB_2    HG003   HG004   1   2
 ```
 Setup input variables
 *********
@@ -141,7 +141,7 @@ You can also get more information by escalating the logger to use Toils debugger
 #### Restarting a workflow
 To rerun a workflow you can either rerun the helper script to regenerate the workflow script and rerun that script via the following (NOTE THE `-r` FLAG):
 ```
-COHORT_NAME="UDP_COHORT_NAME"
+COHORT_NAME="UDP****"
 COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
 COHORT_PED_FILE="${COHORT_WORKFLOW_DIR}/${COHORT_NAME}.ped"
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
