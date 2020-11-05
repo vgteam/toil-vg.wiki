@@ -23,6 +23,7 @@ cd ${TOIL_VG_DIR}
 ```
 Download and install toil-vg software
 ```
+rm -r toil-vg
 git clone --single-branch --branch vg_pedigree_workflow_giraffe https://github.com/vgteam/toil-vg.git
 git clone https://github.com/cmarkello/toil.git
 python3 -m venv toilvg_venv
