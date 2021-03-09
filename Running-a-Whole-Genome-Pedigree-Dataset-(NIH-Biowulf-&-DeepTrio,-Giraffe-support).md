@@ -11,7 +11,7 @@ sinteractive
 module load git python/3.7
 ```
 #### Setup the main working directory and install toil-vg
-cd into a directory with at least 4 TB of allocated Disk space
+cd into a directory with at least 6 TB of allocated Disk space
 ```
 TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 if [ ! -d "${TOIL_VG_DIR}" ]; then
