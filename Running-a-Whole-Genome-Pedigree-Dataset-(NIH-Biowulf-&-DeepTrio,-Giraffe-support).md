@@ -1,5 +1,5 @@
 ## Requirements
-- Approximately 4 TB of Disk space is needed to temporarily compute a whole genome quartet family. Improvements to these requirements are in development.
+- Approximately 6 TB of Disk space is needed to temporarily compute a whole genome quartet family. Improvements to these requirements are in development.
 - HPC scheduler batch system needs to be slurm-based in order for the configuration of these helper scripts to work. Otherwise you will need to modify the `--batchSystem` argument in the bash scripts created by these helper scripts.
 - Read-access to the `/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs` directory where the candidate analysis workflow inputs are located.
 - Read-access to the `/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/toil_vg_inputs` directory where the candidate analysis workflow inputs are located.
