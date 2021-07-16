@@ -96,8 +96,11 @@ TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
 | GRCH37 version | `ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs"`          |
 |----------------|-----------------------------------------------------------------------------------------------------------|
 | GRCH38 version | `ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs_grch38" ` |
+
+| GRCH37 version | `CHROM_ANNOT_DIR="${ANNOT_DIR}/Chromosome_Files_hg19"`     |
+|----------------|------------------------------------------------------------|
+| GRCH38 version | ` CHROM_ANNOT_DIR="${ANNOT_DIR}/Chromosome_Files_hs38d1" ` |
 ```
-CHROM_ANNOT_DIR="${ANNOT_DIR}/Chromosome_Files_hg19"
 EDIT_ANNOT_DIR="${ANNOT_DIR}/MultiEditor"
 CADD_DATA_DIR="${ANNOT_DIR}/CADD-scripts-master"
 ```
