@@ -69,7 +69,7 @@ The `CHROM_ANNOT_DIR` bash string needs to contain the full path to the 'Chromos
 The `EDIT_ANNOT_DIR` bash string needs to contain the full path to the 'MultiEditor' directory.
 The `CADD_DATA_DIR` bash string needs to contain the full path to the 'CADD-scripts-master' directory.
 
-For the input variables the `COHORT_PED_FILE` must point to a valid `.ped` file in the form of the `COHORT_ID.ped` or `PROBAND_SAMPLE_ID.ped` naming scheme and must follow the tab-delimited [PED file format](https://whatshap.readthedocs.io/en/latest/guide.html#ped-file-format). The `.ped` file needs to contain all members of the family set of samples, order doesn't matter. For example a HG002 cohort `.ped` file looks like the following where the proband is `HG002`, the father is `HG003`, the mother is `HG004`, `SIB_1` is an unaffected sibling, and `SIB_2` is an affected sibling:
+For the input variables the `COHORT_PED_FILE` must point to a valid `.ped` file in the form of the `COHORT_NAME.ped` or `PROBAND_SAMPLE_ID.ped` naming scheme and must follow the tab-delimited [PED file format](https://whatshap.readthedocs.io/en/latest/guide.html#ped-file-format). The `.ped` file needs to contain all members of the family set of samples, order doesn't matter. For example a HG002 cohort `.ped` file looks like the following where the proband is `HG002`, the father is `HG003`, the mother is `HG004`, `SIB_1` is an unaffected sibling, and `SIB_2` is an affected sibling:
 ```
 #Family ID  Father  Mother  Sex[1=M]    Affected[2=A]
 HG002   HG002   HG003   HG004   1   2
@@ -157,7 +157,7 @@ The `CHROM_ANNOT_DIR` bash string needs to contain the full path to the 'Chromos
 The `EDIT_ANNOT_DIR` bash string needs to contain the full path to the 'MultiEditor' directory.
 The `CADD_DATA_DIR` bash string needs to contain the full path to the 'CADD-scripts-master' directory.
 
-For the input variables the `COHORT_PED_FILE` must point to a valid `.ped` file in the form of the `COHORT_ID.ped` or `PROBAND_SAMPLE_ID.ped` naming scheme and must follow the tab-delimited [PED file format](https://whatshap.readthedocs.io/en/latest/guide.html#ped-file-format). The `.ped` file needs to contain all members of the family set of samples, order doesn't matter. For example a HG002 cohort `.ped` file looks like the following where the proband is `HG002`, the father is `HG003`, the mother is `HG004`, `SIB_1` is an unaffected sibling, and `SIB_2` is an affected sibling:
+For the input variables the `COHORT_PED_FILE` must point to a valid `.ped` file in the form of the `COHORT_NAME.ped` or `PROBAND_SAMPLE_ID.ped` naming scheme and must follow the tab-delimited [PED file format](https://whatshap.readthedocs.io/en/latest/guide.html#ped-file-format). The `.ped` file needs to contain all members of the family set of samples, order doesn't matter. For example a HG002 cohort `.ped` file looks like the following where the proband is `HG002`, the father is `HG003`, the mother is `HG004`, `SIB_1` is an unaffected sibling, and `SIB_2` is an affected sibling:
 ```
 #Family ID  Father  Mother  Sex[1=M]    Affected[2=A]
 HG002   HG002   HG003   HG004   1   2
@@ -220,4 +220,83 @@ OR you can manually rerun it by simply deleting the `toil clean` command AND add
 ```
 cd ${COHORT_WORKFLOW_DIR}
 sbatch --no-requeue --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${COHORT_NAME}_analysis_workflow.sh
+```
+
+## Running the Candidate Analysis Workflow (Forwards-Backwards analysis)
+CD into cohort work directory and setup input variables.
+The `COHORT_NAME` is the name of the cohort, which is the name of the **OLD** proband or the family name.
+The `PROBAND_NAME` is the name of the **NEW** proband for this forwards-backwards analysis run.
+
+For the analysis part of the workflow a few additional inputs are required:
+The `CHROM_ANNOT_DIR` bash string needs to contain the full path to the 'Chromosome_Files_hs38d1' directory.
+The `EDIT_ANNOT_DIR` bash string needs to contain the full path to the 'MultiEditor' directory.
+The `CADD_DATA_DIR` bash string needs to contain the full path to the 'CADD-scripts-master' directory.
+
+For the input variables the `COHORT_PED_FILE` must point to a valid `.ped` file in the form of the `COHORT_NAME.ped` naming scheme and must follow the tab-delimited [PED file format](https://whatshap.readthedocs.io/en/latest/guide.html#ped-file-format). The `.ped` file needs to contain all members of the family set of samples, order doesn't matter. 
+
+For the purposes of the forward-backward analysis, the `.ped` file needs to be changed such that the current proband name needs to be different from the previous proband name. For example, if the previous analysis run had a cohort name of `HG002` and a proband of `HG002` and the **NEW** proband is `SIB_1` then the cohort `.ped` file would be named `HG002.ped` and the file contents should look like the following where the **NEW** proband is `SIB_1`, the father is `HG003`, the mother is `HG004`, `HG002` is **NOW** an unaffected sibling, and `SIB_2` is an affected sibling:
+```
+#Family ID  Father  Mother  Sex[1=M]    Affected[2=A]
+HG002   HG002   HG003   HG004   1   1
+HG002   HG003   0   0   1   1
+HG002   HG004   0   0   2   1
+HG002   SIB_1    HG003   HG004   2   2
+HG002   SIB_2    HG003   HG004   1   2
+```
+Setup input variables
+```
+PROBAND_NAME="UDP****"
+COHORT_NAME="UDP****"
+COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
+COHORT_PED_FILE="${COHORT_WORKFLOW_DIR}/${COHORT_NAME}.ped"
+TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
+CHROM_ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs_grch38/Chromosome_Files_hs38d1" EDIT_ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs_grch38/MultiEditor" CADD_DATA_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs_grch38/CADD-scripts-master"
+```
+
+Setup workflow bash script
+
+```
+cd ${COHORT_WORKFLOW_DIR}
+${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_analysis_script.sh -b true -f ${PROBAND_NAME} -c ${COHORT_PED_FILE} -w ${COHORT_WORKFLOW_DIR} -a ${CHROM_ANNOT_DIR} -e ${EDIT_ANNOT_DIR} -d ${CADD_DATA_DIR} -v ${TOIL_VG_DIR}
+```
+
+Run the cohort mapping and variant calling workflow
+```
+cd ${COHORT_WORKFLOW_DIR}
+sbatch --no-requeue --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${PROBAND_NAME}_analysis_workflow.sh
+```
+
+The final output files can be found in the following directory:
+```
+${COHORT_WORKFLOW_DIR}/${PROBAND_NAME}_analysis_outstore
+```
+
+#### Restarting the analysis workflow
+To rerun a workflow you can either rerun the helper script to regenerate the workflow script and rerun that script via the following (NOTE THE `-r` FLAG):
+```
+PROBAND_NAME="UDP****"
+COHORT_NAME="UDP****"
+COHORT_WORKFLOW_DIR="/data/$USER/test_toil_vg_run/${COHORT_NAME}_cohort_workdir"
+COHORT_PED_FILE="${COHORT_WORKFLOW_DIR}/${COHORT_NAME}.ped"
+TOIL_VG_DIR="/data/$USER/test_toil_vg_run/toil_vg_tools"
+CHROM_ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs_grch38/Chromosome_Files_hs38d1" EDIT_ANNOT_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs_grch38/MultiEditor" CADD_DATA_DIR="/data/Udpbinfo/Scratch/markellocj/toil_vg_workflow_inputs/pedigree_analysis_inputs_grch38/CADD-scripts-master"
+```
+
+Setup workflow bash script
+
+```
+cd ${COHORT_WORKFLOW_DIR}
+${TOIL_VG_DIR}/toil-vg/scripts/vg_pedigree_scripts/setup_analysis_script.sh -b true -r true -f ${PROBAND_NAME} -c ${COHORT_PED_FILE} -w ${COHORT_WORKFLOW_DIR} -a ${CHROM_ANNOT_DIR} -e ${EDIT_ANNOT_DIR} -d ${CADD_DATA_DIR} -v ${TOIL_VG_DIR}
+```
+
+Run the workflow
+
+```
+cd ${COHORT_WORKFLOW_DIR}
+sbatch --no-requeue --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${PROBAND_NAME}_analysis_workflow.sh
+```
+OR you can manually rerun it by simply deleting the `toil clean` command AND adding the `--restart` flag to the `toil-vg` command within the bash script file `${COHORT_WORKFLOW_DIR}/${COHORT_NAME}_analysis_workflow.sh` and rerunning that workflow script:
+```
+cd ${COHORT_WORKFLOW_DIR}
+sbatch --no-requeue --cpus-per-task=6 --mem=20g --gres=lscratch:200 --time=240:00:00 ${PROBAND_NAME}_analysis_workflow.sh
 ```
