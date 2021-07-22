@@ -234,7 +234,7 @@ The `CADD_DATA_DIR` bash string needs to contain the full path to the 'CADD-scri
 
 For the input variables the `COHORT_PED_FILE` must point to a valid `.ped` file in the form of the `COHORT_NAME.ped` naming scheme and must follow the tab-delimited [PED file format](https://whatshap.readthedocs.io/en/latest/guide.html#ped-file-format). The `.ped` file needs to contain all members of the family set of samples, order doesn't matter. 
 
-For the purposes of the forward-backward analysis, the `.ped` file needs to be changed such that the current proband name needs to be different from the previous proband name. For example, if the previous analysis run had a cohort name of `HG002` and a proband of `HG002` and the **NEW** proband is `SIB_1` then the cohort `.ped` file would be named `HG002.ped` and the file contents should look like the following where the **NEW** proband is `SIB_1`, the father is `HG003`, the mother is `HG004`, `HG002` is **NOW** an unaffected sibling, and `SIB_2` is an affected sibling:
+For the purposes of the forward-backward analysis, the `.ped` file needs to be changed such that the current proband name needs to be different from the previous proband name. Extending the previous example, if the previous analysis run had a cohort name of `HG002` and a proband of `HG002` and the **NEW** proband is `SIB_1` then the cohort `.ped` file would be named `HG002.ped` and the file contents should look like the following where the **NEW** proband is `SIB_1`, the father is `HG003`, the mother is `HG004`, `HG002` is **NOW** an unaffected sibling, and `SIB_2` is an affected sibling:
 ```
 #Family ID  Father  Mother  Sex[1=M]    Affected[2=A]
 HG002   HG002   HG003   HG004   1   1
